@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#b6572c">
   <meta name="description" content="Single-file Markdown WYSIWYG editor with live sync, preview, local file support, and PWA installability.">
   <meta name="md-editor-channel" content="production">
-  <link rel="manifest" href="./manifest.json?v=0.70.0">
+  <link rel="manifest" href="./manifest.json?v=0.70.1">
   <link rel="icon" href="./icon-192.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./vendor/katex/katex.min.css">
   <link rel="stylesheet" href="./vendor/prism/prism.min.css">
@@ -1627,7 +1627,7 @@
         Markdown standard (CommonMark e GitHub: tabelle, task list, note, avvisi, HTML sicuro), formule LaTeX e grafici Mermaid. Le modifiche visuali riscrivono solo i blocchi toccati.
         La conversione HTML/Markdown e il parser sono volutamente leggeri per mantenere il file semplice e portabile.
       </span>
-      <div class="build-badge" id="buildBadge">v0.70.0</div>
+      <div class="build-badge" id="buildBadge">v0.70.1</div>
     </footer>
   </main>
 
@@ -1752,7 +1752,7 @@
     const imageInput = document.createElement("input");
     const markdownFileInput = document.createElement("input");
     const directoryInput = document.createElement("input");
-    const APP_VERSION = "v0.70.0";
+    const APP_VERSION = "v0.70.1";
     // The GitHub Pages workflow also publishes the development branch in /dev/
     // and marks that copy with <meta name="md-editor-channel" content="preview">.
     // Both copies share the origin, so the preview keeps its preferences, drafts
@@ -1762,8 +1762,13 @@
     const PREVIEW_COMMIT = IS_PREVIEW_CHANNEL ? appChannelMeta.dataset.commit || "" : "";
     const STORAGE_NAMESPACE = IS_PREVIEW_CHANNEL ? "preview_" : "";
     const THEME_COLORS = { light: "#b6572c", dark: "#241913" };
+    // Every extension in use for Markdown files. The browser passes a file to
+    // the installed app only when its extension is listed in manifest.json,
+    // so the manifest lists these too.
+    const MARKDOWN_DOCUMENT_EXTENSIONS = [".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".mdwn", ".mdtxt", ".mdtext"];
     const ACCEPTED_TEXT_DOCUMENT_EXTENSIONS = new Set([
-      ".md", ".markdown", ".txt",
+      ...MARKDOWN_DOCUMENT_EXTENSIONS,
+      ".txt", ".text",
       ".html", ".htm",
       ".js", ".mjs", ".cjs",
       ".ts", ".tsx", ".jsx",
@@ -2735,6 +2740,10 @@
         "3. Scrivi nell'editor visuale o nel pannello Markdown: i due lati restano sincronizzati.",
         "4. Per trasformazioni strutturali complesse su più righe, come titoli multipli o cambi lista/titolo, il pannello Markdown resta il metodo più affidabile.",
         "",
+        "## Aprire i file con un doppio clic",
+        "",
+        "Con l'app installata puoi aprire i file con un doppio clic. Il browser le passa solo i file con un'estensione conosciuta (`.md`, `.markdown`, `.mkd`, `.txt`, `.json`…): un file senza estensione, come `README` o un testo trascinato sulla scrivania, apre l'app su questa pagina. In quel caso trascina il file nella finestra, usa **Apri .md** (Ctrl/Cmd + O) scegliendo «Tutti i file», oppure aggiungi `.txt` al nome.",
+        "",
         "## Filosofia del progetto",
         "",
         "> Questo editor segue un approccio 'pure Markdown first'.",
@@ -2861,6 +2870,10 @@
         "2. Use **Open .md** to open an existing Markdown file.",
         "3. Write in the visual editor or in the Markdown panel: both sides stay in sync.",
         "4. For complex multi-line structural edits, such as switching several blocks between headings and lists, the Markdown panel is still the most reliable method.",
+        "",
+        "## Opening files with a double click",
+        "",
+        "With the app installed you can open files with a double click. The browser only passes it files with a known extension (`.md`, `.markdown`, `.mkd`, `.txt`, `.json`…): a file without an extension, such as `README` or text dragged onto the desktop, opens the app on this page. In that case drag the file into the window, use **Open .md** (Ctrl/Cmd + O) and choose “All files”, or add `.txt` to its name.",
         "",
         "## Project philosophy",
         "",
@@ -3142,7 +3155,7 @@
     }
 
     function isMarkdownPath(path) {
-      return /\.(md|markdown)$/i.test(stripHashAndQuery(path));
+      return MARKDOWN_DOCUMENT_EXTENSIONS.includes(getFilenameExtension(stripHashAndQuery(path)));
     }
 
     async function getLinkedFileEntry(path) {
@@ -4001,7 +4014,7 @@
     // .html or .txt keep showing their markup as text.
     function documentRendersRawHtml() {
       const name = String(currentDocumentName || "");
-      return !/\.[^./\\]+$/.test(name) || /\.(md|markdown|mdown|mkd|mkdn|mdwn|mdx)$/i.test(name);
+      return !/\.[^./\\]+$/.test(name) || /\.(md|markdown|mdown|mkd|mkdn|mdwn|mdtxt|mdtext|mdx)$/i.test(name);
     }
 
     const MARKDOWN_HTML_SANITIZE_CONFIG = {
@@ -5715,7 +5728,7 @@
               {
                 description: "Readable text",
                 accept: {
-                  "text/markdown": [".md", ".markdown"],
+                  "text/markdown": MARKDOWN_DOCUMENT_EXTENSIONS,
                   "text/plain": ACCEPTED_TEXT_DOCUMENT_EXTENSION_LIST,
                   "application/json": [".json"],
                   "application/xml": [".xml"],
@@ -9989,7 +10002,7 @@
               {
                 description: "Readable text",
                 accept: {
-                  "text/markdown": [".md", ".markdown"],
+                  "text/markdown": MARKDOWN_DOCUMENT_EXTENSIONS,
                   "text/plain": ACCEPTED_TEXT_DOCUMENT_EXTENSION_LIST,
                   "application/json": [".json"],
                   "application/xml": [".xml"],
@@ -11735,7 +11748,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        void navigator.serviceWorker.register("./sw.js?v=0.70.0", { updateViaCache: "none" }).then(registration => {
+        void navigator.serviceWorker.register("./sw.js?v=0.70.1", { updateViaCache: "none" }).then(registration => {
           void registration.update();
         });
       });

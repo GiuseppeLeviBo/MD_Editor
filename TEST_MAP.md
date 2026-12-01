@@ -36,6 +36,8 @@ The goal is to protect the most important promises of the product.
 - Caret sync transfers focus between Visual editor and Markdown in full, paired, and single-pane modes without changing document content or dirty state
 - Open existing `.md` and preserve content correctly
 - Open readable non-Markdown text files such as `.txt`, `.json`, and `.yaml`
+- Files opened from the system (double click) arrive through `launchQueue`; every Markdown extension (`.mkd`, `.mdown`, `.mdtext`…) and `.text` is listed in the manifest, in the Open dialog, and for relative links
+- The welcome document explains how to open a file without an extension
 - Save edited `.md` and reopen with the same content
 - Relative local images render when the project folder is linked
 - Relative local Markdown links open inside the editor
