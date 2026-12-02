@@ -8,7 +8,7 @@
 
 #### Correzioni
 
-- I file Markdown con estensione `.mkd`, `.mkdn`, `.mdown`, `.mdwn`, `.mdtxt` e `.mdtext`, e i file di testo `.text`, ora si aprono con un doppio clic nell'app installata, dalla finestra **Apri** e dai link tra documenti. Prima l'app si apriva sul documento di benvenuto.
+- I file Markdown con estensione `.mkd`, `.mkdn`, `.mdown`, `.mdwn`, `.mdtxt`, `.mdtext` e `.mdx`, e i file di testo `.text`, ora si aprono con un doppio clic nell'app installata, dalla finestra **Apri** e dai link tra documenti. Prima l'app si apriva sul documento di benvenuto.
 
 #### File senza estensione
 
@@ -178,7 +178,7 @@ L'app installata (PWA) si aggiorna da sola: dopo la pubblicazione chiudila e ria
 
 #### Fixes
 
-- Markdown files with the extensions `.mkd`, `.mkdn`, `.mdown`, `.mdwn`, `.mdtxt`, and `.mdtext`, and `.text` files, now open with a double click in the installed app, from the **Open** dialog, and from links between documents. Before, the app opened on the welcome document.
+- Markdown files with the extensions `.mkd`, `.mkdn`, `.mdown`, `.mdwn`, `.mdtxt`, `.mdtext`, and `.mdx`, and `.text` files, now open with a double click in the installed app, from the **Open** dialog, and from links between documents. Before, the app opened on the welcome document.
 
 #### Files without an extension
 

@@ -8,7 +8,7 @@ const path = require("path");
 // extension never arrives), so every extension the editor opens as Markdown
 // must be listed there too.
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "manifest.json"), "utf8"));
-const MARKDOWN_EXTENSIONS = [".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".mdwn", ".mdtxt", ".mdtext"];
+const MARKDOWN_EXTENSIONS = [".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".mdwn", ".mdtxt", ".mdtext", ".mdx"];
 
 async function launchWithFile(page, name, content, type = "") {
   await page.addInitScript(({ fileName, text, mimeType }) => {
@@ -73,8 +73,8 @@ test.describe("opening files from the system", () => {
 
   test("relative links to any Markdown extension open inside the editor", async ({ page }) => {
     await page.goto("/");
-    const results = await page.evaluate(() => ["other.mkd", "docs/guide.mdown#intro", "notes.mdtext?view=1", "README.md", "image.png", "notes.txt"].map(isMarkdownPath));
-    expect(results).toEqual([true, true, true, true, false, false]);
+    const results = await page.evaluate(() => ["other.mkd", "docs/guide.mdown#intro", "notes.mdtext?view=1", "README.md", "page.mdx", "image.png", "notes.txt"].map(isMarkdownPath));
+    expect(results).toEqual([true, true, true, true, true, false, false]);
   });
 
   for (const [locale, heading, hint] of [

@@ -35,7 +35,8 @@
           ".mkdn",
           ".mdwn",
           ".mdtxt",
-          ".mdtext"
+          ".mdtext",
+          ".mdx"
         ],
         "text/plain": [
           ".md",
@@ -46,6 +47,7 @@
           ".mdwn",
           ".mdtxt",
           ".mdtext",
+          ".mdx",
           ".txt",
           ".text",
           ".html",
