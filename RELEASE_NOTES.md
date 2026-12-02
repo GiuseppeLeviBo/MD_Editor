@@ -4,6 +4,24 @@
 
 ## Italiano
 
+### v0.70.1 — Aprire i file con un doppio clic
+
+#### Correzioni
+
+- I file Markdown con estensione `.mkd`, `.mkdn`, `.mdown`, `.mdwn`, `.mdtxt`, `.mdtext` e `.mdx`, e i file di testo `.text`, ora si aprono con un doppio clic nell'app installata, dalla finestra **Apri** e dai link tra documenti. Prima l'app si apriva sul documento di benvenuto.
+
+#### File senza estensione
+
+Il browser passa all'app installata solo i file con un'estensione conosciuta. Un file senza estensione, come `README` o un testo trascinato sulla scrivania, apre l'app sul documento di benvenuto: è un limite del browser, non dell'editor. Il documento di benvenuto ora lo spiega e indica come aprirlo comunque:
+
+- trascina il file nella finestra dell'app;
+- oppure usa **Apri .md** (Ctrl/Cmd + O) e scegli «Tutti i file»;
+- oppure aggiungi `.txt` al nome del file.
+
+#### Aggiornare l'app installata
+
+Chiudi e riapri l'app dopo la pubblicazione; l'etichetta in basso deve indicare **v0.70.1**. Il browser potrebbe chiedere di nuovo il permesso di aprire i file con l'app.
+
 ### v0.70.0 — Arabo, ebraico, cinese, giapponese e coreano
 
 L'editor ora gestisce bene le lingue scritte da destra a sinistra e le lingue asiatiche, in tutti i pannelli, in stampa e nell'export RTF. Il file Markdown resta pulito: non vengono aggiunti codici di impaginazione.
@@ -155,6 +173,24 @@ Questa versione rende prevedibile il lavoro con i file: un solo modo di salvare,
 L'app installata (PWA) si aggiorna da sola: dopo la pubblicazione chiudila e riaprila; se serve, ripeti una seconda volta. L'etichetta in basso deve indicare **v0.65.0**.
 
 ## English
+
+### v0.70.1 — Opening files with a double click
+
+#### Fixes
+
+- Markdown files with the extensions `.mkd`, `.mkdn`, `.mdown`, `.mdwn`, `.mdtxt`, `.mdtext`, and `.mdx`, and `.text` files, now open with a double click in the installed app, from the **Open** dialog, and from links between documents. Before, the app opened on the welcome document.
+
+#### Files without an extension
+
+The browser passes only files with a known extension to the installed app. A file without an extension, such as `README` or text dragged onto the desktop, opens the app on the welcome document: this is a browser limit, not an editor one. The welcome document now explains this and how to open the file anyway:
+
+- drag the file into the app window;
+- or use **Open .md** (Ctrl/Cmd + O) and choose "All files";
+- or add `.txt` to the file name.
+
+#### Updating the installed app
+
+Close and reopen the app after the release is published; the label at the bottom should read **v0.70.1**. The browser may ask again for permission to open files with the app.
 
 ### v0.70.0 — Arabic, Hebrew, Chinese, Japanese, and Korean
 

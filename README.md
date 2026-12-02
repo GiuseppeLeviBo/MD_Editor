@@ -6,6 +6,11 @@ Web app: [https://giuseppelevibo.github.io/MD_Editor/](https://giuseppelevibo.gi
 
 ![Markdown WYSIWYG Editor screenshot](./Screenshot.png)
 
+## Release notes - v0.70.1
+
+- Markdown files with the extensions `.mdown`, `.mkd`, `.mkdn`, `.mdwn`, `.mdtxt`, `.mdtext`, and `.mdx`, and text files ending in `.text`, now open with a double click in the installed app, from the Open dialog, and from relative links
+- The welcome document explains why a file without an extension opens the app on the welcome page, and how to open it anyway; see [PWA support](#pwa-support)
+
 ## Release notes - v0.70.0
 
 - Right-to-left text: Arabic and Hebrew paragraphs, headings, lists, quotes, and tables run right to left in the visual editor, the preview, print, and RTF export, while the rest of the document stays left to right; code and formulas always run left to right. See [Languages and text direction](#languages-and-text-direction)
@@ -189,6 +194,8 @@ The repository includes:
 - vendored markdown-it (with the footnote and CJK-friendly plugins) and DOMPurify for offline Markdown parsing and HTML sanitization
 
 File Handling API support depends on the browser and operating system. Chromium-based browsers generally offer the best support, especially after the app is installed.
+
+Chromium passes a file to the installed app only when the file's extension is listed in the `file_handlers` of `manifest.json`; it never passes a file without an extension (`README`, text dragged onto a Linux desktop) or with an unlisted one. The app then opens on the welcome page. On Linux, where the app is associated with file types (such as plain text) rather than extensions, the desktop can offer the app for such files anyway. To open them, drag the file into the app window, use **Open** and choose "All files", or add `.txt` to the file name. The editor accepts the Markdown extensions `.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn`, `.mdwn`, `.mdtxt`, `.mdtext`, and `.mdx` (JSX blocks in MDX files are shown read-only and saved unchanged), plus the text formats listed in the manifest.
 
 ## Current note about complex visual formatting
 

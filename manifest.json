@@ -29,12 +29,27 @@
       "accept": {
         "text/markdown": [
           ".md",
-          ".markdown"
+          ".markdown",
+          ".mdown",
+          ".mkd",
+          ".mkdn",
+          ".mdwn",
+          ".mdtxt",
+          ".mdtext",
+          ".mdx"
         ],
         "text/plain": [
           ".md",
           ".markdown",
+          ".mdown",
+          ".mkd",
+          ".mkdn",
+          ".mdwn",
+          ".mdtxt",
+          ".mdtext",
+          ".mdx",
           ".txt",
+          ".text",
           ".html",
           ".htm",
           ".js",

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "md-editor-shell-";
-const CACHE_VERSION = "v0.70.0";
+const CACHE_VERSION = "v0.70.1";
 // Several copies of the app can share one origin: GitHub Pages serves the
 // published app in /MD_Editor/ and a preview in /MD_Editor/dev/. Each service
 // worker reads and deletes only the caches of its own scope.
